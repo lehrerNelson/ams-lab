@@ -1,0 +1,6 @@
+FROM alpine:latest
+RUN apk add --no-cache gcc musl-dev
+WORKDIR /app
+COPY banco.c .
+RUN gcc -O2 -Wall -o /usr/local/bin/banco banco.c
+CMD ["/usr/local/bin/banco"]

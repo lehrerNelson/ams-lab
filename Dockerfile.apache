@@ -1,0 +1,3 @@
+FROM httpd:alpine
+RUN sed -i 's|^#LoadModule proxy_module|LoadModule proxy_module|; s|^#LoadModule proxy_http_module|LoadModule proxy_http_module|' /usr/local/apache2/conf/httpd.conf \
+    && printf '\nProxyPreserveHost On\nProxyPass "/" "http://app:8000/"\nProxyPassReverse "/" "http://app:8000/"\n' >> /usr/local/apache2/conf/httpd.conf
