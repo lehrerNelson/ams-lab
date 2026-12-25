@@ -1,0 +1,26 @@
+services:
+  apache:
+    build:
+      context: .
+      dockerfile: Dockerfile.apache
+    ports:
+      - "8080:80"
+    depends_on:
+      - app
+    restart: unless-stopped
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.app
+    depends_on:
+      - banco
+    restart: unless-stopped
+  banco:
+    build:
+      context: .
+      dockerfile: Dockerfile.banco
+    volumes:
+      - dados:/dados
+    restart: unless-stopped
+volumes:
+  dados:
