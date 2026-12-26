@@ -1,18 +1,30 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AMS Lab</title>
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMS Lab — modelador guiado pelo cliente e pelo mercado</title>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main>
-    <h1>AMS Lab</h1>
-    <p>Modelador guiado pelas exigencias do cliente e do mercado.</p>
-    <p>Apache + app + banco em C, orquestrados com Docker Compose.</p>
-    <p id="status">Carregando...</p>
-  </main>
-  <script src="app.js"></script>
+<header>
+  <h1>🧪 AMS Lab</h1>
+  <p>Modelador guiado pelas exigências do <strong>cliente</strong> e do <strong>mercado</strong> ·
+     AMS — Análise e Método para Sistemas · 1º Ano N</p>
+  <div class="progresso"><div id="barra"></div></div>
+  <p id="progressoTexto" class="muted"></p>
+</header>
+
+<nav id="passos"></nav>
+
+<main id="app"></main>
+
+<footer>
+  <button id="anterior">← Anterior</button>
+  <button id="exportar">⬇ Exportar documento (.md)</button>
+  <button id="proximo">Próximo →</button>
+</footer>
+
+<script src="app.js"></script>
 </body>
 </html>
